@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { reveal } from '../reveal';
 	import { useI18n } from '../i18n';
 
@@ -11,11 +12,13 @@
 		<span class="label reveal" use:reveal>{t.intro.label}</span>
 		<p class="intro-text reveal" use:reveal>
 			{t.intro.a}
-			<span class="pill-img" style="background-image:url(/images/samosa.jpg)"></span>
+			<span class="pill-img" style="background-image:url({asset('images/samosa.jpg')})"></span>
 			{t.intro.b}
-			<span class="pill-img" style="background-image:url(/images/tandoor-bread.jpg)"></span>
+			<span class="pill-img" style="background-image:url({asset('images/tandoor-bread.jpg')})"
+			></span>
 			<span class="muted">{t.intro.muted}</span>
-			<span class="pill-img" style="background-image:url(/images/spice-market.jpg)"></span>
+			<span class="pill-img" style="background-image:url({asset('images/spice-market.jpg')})"
+			></span>
 			{t.intro.c}
 		</p>
 	</div>

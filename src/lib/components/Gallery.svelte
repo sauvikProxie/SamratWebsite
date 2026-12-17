@@ -1,13 +1,14 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { reveal } from '../reveal';
 	import { useI18n } from '../i18n';
 
 	const { t } = useI18n();
 	const base = [
-		{ cls: 'g1', src: '/images/feast-spread.jpg' },
-		{ cls: 'g2', src: '/images/interior-heritage.jpg' },
-		{ cls: 'g3', src: '/images/biryani-plate.jpg' },
-		{ cls: 'g4', src: '/images/spice-market.jpg' }
+		{ cls: 'g1', src: asset('images/feast-spread.jpg') },
+		{ cls: 'g2', src: asset('images/interior-heritage.jpg') },
+		{ cls: 'g3', src: asset('images/biryani-plate.jpg') },
+		{ cls: 'g4', src: asset('images/spice-market.jpg') }
 	];
 	const items = base.map((b, i) => ({ ...b, ...t.gallery.items[i] }));
 </script>

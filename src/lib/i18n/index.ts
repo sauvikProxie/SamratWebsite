@@ -1,3 +1,4 @@
+import { resolve } from '$app/paths';
 import { getContext, setContext } from 'svelte';
 import { en, type Dict } from './en';
 import { nl } from './nl';
@@ -13,8 +14,8 @@ export function provideI18n(lang: Lang) {
 	const ctx: I18n = {
 		lang,
 		t: dicts[lang],
-		home: lang === 'nl' ? '/nl' : '/',
-		other: lang === 'nl' ? { lang: 'en', href: '/' } : { lang: 'nl', href: '/nl' }
+		home: resolve(lang === 'nl' ? '/nl' : '/'),
+		other: lang === 'nl' ? { lang: 'en', href: resolve('/') } : { lang: 'nl', href: resolve('/nl') }
 	};
 	setContext(KEY, ctx);
 	return ctx;

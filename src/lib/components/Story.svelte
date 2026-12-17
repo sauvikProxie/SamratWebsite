@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { reveal } from '../reveal';
 	import { useI18n } from '../i18n';
 
@@ -11,7 +12,7 @@
 		<div class="story-media reveal" use:reveal>
 			<figure>
 				<div class="frame">
-					<img src="/images/interior-brass.jpg" alt={t.story.imageAlt} />
+					<img src={asset('images/interior-brass.jpg')} alt={t.story.imageAlt} />
 				</div>
 				<figcaption>
 					<span class="label">{t.story.caption}</span><span class="label">
@@ -37,7 +38,7 @@
 			{/each}
 
 			<div class="signature reveal" use:reveal>
-				<img src="/images/logo.png" alt="" />
+				<img src={asset('images/logo.png')} alt="" />
 				<p>{t.story.quote}<span>Samrat Indian Restaurant</span></p>
 			</div>
 		</div>

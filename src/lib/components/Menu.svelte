@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { menu, setMenu, site, type Heat } from '../data';
 	import { reveal } from '../reveal';
 	import Arrow from './Arrow.svelte';
@@ -97,7 +98,8 @@
 						{#each cat.dishes as d, di (d.name)}
 							<article
 								class="dish"
-								onmouseenter={() => (preview = d.img ?? cat.img)}
+								onmouseenter={() =>
+									(preview = asset((d.img ?? cat.img).slice(1) as Parameters<typeof asset>[0]))}
 								onmouseleave={() => (preview = null)}
 							>
 								<span class="no">{pad(di + 1)}</span>

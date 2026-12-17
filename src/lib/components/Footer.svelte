@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { site } from '../data';
 	import { useI18n } from '../i18n';
 
@@ -21,7 +22,7 @@
 
 		<div class="footer-cols">
 			<div class="footer-brand">
-				<img src="/images/logo.png" alt={t.footer.logoAlt} />
+				<img src={asset('images/logo.png')} alt={t.footer.logoAlt} />
 				<p>
 					{site.fullName} — {t.footer.brand}
 				</p>

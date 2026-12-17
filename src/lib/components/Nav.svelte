@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset, resolve } from '$app/paths';
 	import { site } from '../data';
 	import { useI18n } from '../i18n';
 
@@ -25,14 +26,14 @@
 		{#each navLinks as l (l.href)}<a href={l.href}>{l.label}</a>{/each}
 	</nav>
 	<a href="#top" class="wordmark" aria-label={t.nav.homeAria}>
-		<img src="/images/logo.png" alt="" width="36" height="36" />
+		<img src={asset('images/logo.png')} alt="" width="36" height="36" />
 		<span>{site.name}</span>
 	</a>
 	<div class="nav-right">
 		<span class="lang" aria-label={t.nav.langAria}>
-			{#if lang === 'en'}<b>EN</b>{:else}<a href="/" hreflang="en">EN</a>{/if}
+			{#if lang === 'en'}<b>EN</b>{:else}<a href={resolve('/')} hreflang="en">EN</a>{/if}
 			/
-			{#if lang === 'nl'}<b>NL</b>{:else}<a href="/nl" hreflang="nl">NL</a>{/if}
+			{#if lang === 'nl'}<b>NL</b>{:else}<a href={resolve('/nl')} hreflang="nl">NL</a>{/if}
 		</span>
 		<a href="#reserve" class="btn">{t.nav.reserve}</a>
 		<button

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { site } from '../data';
 	import { openStatus } from '../hours';
 	import { useI18n, fmt } from '../i18n';
@@ -14,7 +15,7 @@
 
 <section class="hero">
 	<div class="hero-media">
-		<img src="/images/feast-hands.jpg" alt={t.hero.imageAlt} />
+		<img src={asset('images/feast-hands.jpg')} alt={t.hero.imageAlt} />
 	</div>
 	<div class="hero-content">
 		<div class="hero-tagline">
