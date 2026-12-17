@@ -88,9 +88,9 @@
 		font-family: var(--display);
 		font-weight: 300;
 		font-size: 120px;
-		line-height: 0.85;
+		line-height: 1;
 		letter-spacing: -0.03em;
-		margin: 20px 0 14px;
+		margin: 12px 0 28px;
 	}
 	.rating-big small {
 		font-size: 0.32em;

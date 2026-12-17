@@ -18,6 +18,60 @@
 	};
 	const pad = (n: number) => String(n).padStart(2, '0');
 
+	// Category rail: sliding glider + edge fades + keyboard nav
+	let rail: HTMLDivElement;
+	const tabEls: HTMLButtonElement[] = $state([]);
+	let glide = $state({ x: 0, w: 0 });
+	let atStart = $state(true);
+	let atEnd = $state(false);
+
+	const measure = () => {
+		const i = menu.findIndex((c) => c.id === active);
+		const b = tabEls[i];
+		if (b) glide = { x: b.offsetLeft, w: b.offsetWidth };
+	};
+	const updateEdges = () => {
+		if (!rail) return;
+		atStart = rail.scrollLeft < 4;
+		atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+	};
+	const select = (i: number, focus = false) => {
+		active = menu[i].id;
+		const b = tabEls[i];
+		if (!b) return;
+		if (focus) b.focus();
+		rail.scrollTo({
+			left: b.offsetLeft - (rail.clientWidth - b.offsetWidth) / 2,
+			behavior: 'smooth'
+		});
+	};
+	const onKey = (e: KeyboardEvent, i: number) => {
+		const n = menu.length;
+		const next =
+			e.key === 'ArrowRight' ? (i + 1) % n
+			: e.key === 'ArrowLeft' ? (i - 1 + n) % n
+			: e.key === 'Home' ? 0
+			: e.key === 'End' ? n - 1
+			: -1;
+		if (next < 0) return;
+		e.preventDefault();
+		select(next, true);
+	};
+
+	$effect(() => {
+		void active;
+		measure();
+	});
+	$effect(() => {
+		const ro = new ResizeObserver(() => {
+			measure();
+			updateEdges();
+		});
+		ro.observe(rail);
+		document.fonts?.ready.then(measure);
+		return () => ro.disconnect();
+	});
+
 	// Cursor-follow dish preview
 	let preview = $state<string | null>(null);
 	let el: HTMLDivElement;
@@ -75,19 +129,42 @@
 			<span class="price">{setMenu.price}</span>
 		</aside>
 
-		<div class="tabs" role="tablist">
-			{#each menu as cat (cat.id)}
-				<button
-					class="tab"
-					class:active={active === cat.id}
-					role="tab"
-					aria-selected={active === cat.id}
-					onclick={() => (active = cat.id)}
-				>
-					{t.menu?.[cat.id]?.label ?? cat.label}<sup>{pad(cat.dishes.length)}</sup>
-				</button>
-			{/each}
-		</div>
+		<nav class="tabs-wrap" aria-label={t.menuSection.label}>
+			<div
+				class="tabs"
+				class:fade-l={!atStart}
+				class:fade-r={!atEnd}
+				role="tablist"
+				bind:this={rail}
+				onscroll={updateEdges}
+			>
+				<span class="glider" aria-hidden="true" style="--x:{glide.x}px;--w:{glide.w}px"></span>
+				{#each menu as cat, ci (cat.id)}
+					<button
+						class="tab"
+						class:active={active === cat.id}
+						role="tab"
+						tabindex={active === cat.id ? 0 : -1}
+						aria-selected={active === cat.id}
+						bind:this={tabEls[ci]}
+						onclick={() => select(ci)}
+						onkeydown={(e) => onKey(e, ci)}
+					>
+						<span class="thumb">
+							<img src={asset(cat.img.slice(1) as Parameters<typeof asset>[0])} alt="" loading="lazy" />
+						</span>
+						<span class="tab-text">
+							<span class="tab-idx">{pad(ci + 1)}</span>
+							<span class="tab-label">{t.menu?.[cat.id]?.label ?? cat.label}</span>
+						</span>
+						<span class="tab-count">{pad(cat.dishes.length)}</span>
+					</button>
+				{/each}
+			</div>
+			<div class="progress" aria-hidden="true">
+				<span style="--p:{(menu.findIndex((c) => c.id === active) + 1) / menu.length}"></span>
+			</div>
+		</nav>
 
 		<div class="menu-list">
 			{#each menu as cat (cat.id)}
@@ -239,52 +316,214 @@
 		padding: 2px 6px;
 		border-radius: 2px;
 	}
+	/* ── Category rail ───────────────────────────── */
+	.tabs-wrap {
+		position: sticky;
+		top: 76px;
+		z-index: 20;
+		margin: 0 calc(var(--gutter) * -0.5) 16px;
+		padding: 8px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background:
+			radial-gradient(120% 180% at 0% 0%, rgba(196, 52, 63, 0.12), transparent 55%),
+			rgba(var(--bg-rgb), 0.72);
+		-webkit-backdrop-filter: blur(18px) saturate(1.4);
+		backdrop-filter: blur(18px) saturate(1.4);
+		box-shadow:
+			0 1px 0 rgba(245, 233, 225, 0.06) inset,
+			0 24px 48px -24px rgba(0, 0, 0, 0.7);
+	}
 	.tabs {
+		position: relative;
 		display: flex;
 		gap: 4px;
-		border-bottom: 1px solid var(--line);
-		margin-bottom: 8px;
 		overflow-x: auto;
 		scrollbar-width: none;
+		scroll-snap-type: x proximity;
+		border-radius: 999px;
+		--fl: 0px;
+		--fr: 0px;
+		-webkit-mask: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+		mask: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+	}
+	.tabs.fade-l {
+		--fl: 56px;
+	}
+	.tabs.fade-r {
+		--fr: 56px;
 	}
 	.tabs::-webkit-scrollbar {
 		display: none;
 	}
+	.glider {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: var(--w);
+		transform: translateX(var(--x));
+		border-radius: 999px;
+		background:
+			radial-gradient(80% 140% at 20% 0%, rgba(240, 138, 128, 0.45), transparent 60%),
+			linear-gradient(135deg, var(--crimson), var(--maroon));
+		box-shadow:
+			0 0 0 1px rgba(240, 138, 128, 0.35) inset,
+			0 10px 30px -8px rgba(196, 52, 63, 0.7);
+		transition:
+			transform 0.6s var(--ease),
+			width 0.6s var(--ease);
+		pointer-events: none;
+	}
 	.tab {
 		position: relative;
-		padding: 14px 18px 16px;
-		font-size: 14px;
+		z-index: 1;
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 6px 18px 6px 6px;
+		border-radius: 999px;
 		color: var(--mute);
 		white-space: nowrap;
-		transition: color 0.25s;
+		scroll-snap-align: center;
+		transition:
+			color 0.3s,
+			background-color 0.3s;
 	}
-	.tab sup {
+	.tab:hover:not(.active) {
+		color: var(--ink);
+		background: rgba(245, 233, 225, 0.05);
+	}
+	.tab:focus-visible {
+		outline: 2px solid var(--salmon);
+		outline-offset: 2px;
+	}
+	.thumb {
+		width: 44px;
+		height: 44px;
+		flex: none;
+		border-radius: 50%;
+		overflow: hidden;
+		box-shadow: 0 0 0 1px var(--line-2);
+		transition:
+			box-shadow 0.4s var(--ease),
+			transform 0.5s var(--ease);
+	}
+	.thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: grayscale(1) brightness(0.6) contrast(1.1);
+		transform: scale(1.15);
+		transition:
+			filter 0.5s var(--ease),
+			transform 0.7s var(--ease);
+	}
+	.tab:hover .thumb img {
+		filter: grayscale(0.3) brightness(0.85);
+		transform: scale(1.3);
+	}
+	.tab.active .thumb {
+		box-shadow:
+			0 0 0 2px var(--ink),
+			0 0 0 5px rgba(245, 233, 225, 0.18);
+		transform: rotate(-8deg);
+	}
+	.tab.active .thumb img {
+		filter: none;
+		transform: scale(1.3);
+	}
+	.tab-text {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		line-height: 1;
+		gap: 4px;
+	}
+	.tab-idx {
 		font-family: var(--mono);
 		font-size: 10px;
-		margin-left: 4px;
+		letter-spacing: 0.14em;
+		opacity: 0.7;
 	}
-	.tab::after {
-		content: '';
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: -1px;
-		height: 2px;
-		background: var(--crimson);
-		transform: scaleX(0);
-		transition: transform 0.45s var(--ease);
+	.tab-label {
+		font-family: var(--display);
+		font-size: 22px;
+		font-weight: 500;
+		letter-spacing: -0.005em;
 	}
-	.tab:hover {
-		color: var(--ink-2);
+	.tab.active .tab-label {
+		font-style: italic;
+	}
+	.tab-count {
+		display: grid;
+		place-items: center;
+		min-width: 28px;
+		height: 22px;
+		padding: 0 6px;
+		border-radius: 999px;
+		font-family: var(--mono);
+		font-size: 10px;
+		border: 1px solid var(--line-2);
+		transition:
+			background-color 0.3s,
+			color 0.3s,
+			border-color 0.3s;
 	}
 	.tab.active {
 		color: var(--ink);
 	}
-	.tab.active sup {
-		color: var(--salmon);
+	.tab.active .tab-count {
+		background: var(--ink);
+		border-color: var(--ink);
+		color: var(--maroon);
 	}
-	.tab.active::after {
-		transform: scaleX(1);
+	.progress {
+		position: absolute;
+		left: 32px;
+		right: 32px;
+		bottom: -1px;
+		height: 1px;
+		background: var(--line);
+		overflow: hidden;
+	}
+	.progress span {
+		display: block;
+		height: 100%;
+		background: linear-gradient(90deg, transparent, var(--flame));
+		transform-origin: left;
+		transform: scaleX(var(--p));
+		transition: transform 0.6s var(--ease);
+	}
+	@media (max-width: 680px) {
+		.tabs-wrap {
+			top: 68px;
+			margin-inline: 0;
+			padding: 6px;
+		}
+		.thumb {
+			width: 34px;
+			height: 34px;
+		}
+		.tab {
+			gap: 10px;
+			padding-right: 14px;
+		}
+		.tab-label {
+			font-size: 18px;
+		}
+		.tab-count {
+			display: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.glider,
+		.thumb,
+		.thumb img,
+		.progress span {
+			transition: none;
+		}
 	}
 
 	.menu-panel {
