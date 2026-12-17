@@ -1,0 +1,184 @@
+/*
+ * Samrat — design tokens
+ * Palette sampled from the logo (images/logo.png):
+ *   turban / tunic crimson  #C4343F
+ *   shadow maroon           #902828
+ *   feather red-orange      #E0503F
+ *   skin salmon             #F08A80
+ *   beard near-black        #201818
+ */
+:root {
+	/* surfaces: maroon-tinted blacks (from the beard + shadow maroon) */
+	--bg: #140b0b;
+	--bg-2: #1c0f0f;
+	--bg-3: #261414;
+	--bg-rgb: 20, 11, 11;
+
+	/* text: warm cream with a blush of the skin tone */
+	--ink: #f5e9e1;
+	--ink-2: #c9b3aa;
+	--mute: #8f7771;
+	--line: rgba(245, 233, 225, 0.12);
+	--line-2: rgba(245, 233, 225, 0.22);
+
+	/* brand */
+	--crimson: #c4343f; /* primary — solid fills, buttons, badges */
+	--maroon: #902828; /* deep — hover/pressed states */
+	--flame: #e0503f; /* feather — highlights, stars, underlines */
+	--salmon: #f08a80; /* skin — small accent text on dark */
+	--accent: var(--flame);
+
+	--display: 'Cormorant Garamond', 'Times New Roman', serif;
+	--sans: 'Geist', system-ui, sans-serif;
+	--mono: 'Geist Mono', ui-monospace, monospace;
+
+	--gutter: clamp(20px, 3.2vw, 48px);
+	--ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--sans);
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+body.menu-open {
+	overflow: hidden;
+}
+img {
+	display: block;
+	max-width: 100%;
+}
+a {
+	color: inherit;
+	text-decoration: none;
+}
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+::selection {
+	background: var(--crimson);
+	color: var(--ink);
+}
+:focus-visible {
+	outline: 2px solid var(--flame);
+	outline-offset: 3px;
+}
+
+.container {
+	padding-inline: var(--gutter);
+}
+.label {
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--mute);
+}
+.display {
+	font-family: var(--display);
+	font-weight: 300;
+	letter-spacing: -0.015em;
+	line-height: 0.95;
+}
+.display em {
+	font-style: italic;
+	color: var(--salmon);
+}
+
+/* buttons */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	height: 48px;
+	padding: 0 24px;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	border: 1px solid var(--line-2);
+	border-radius: 2px;
+	transition:
+		background 0.35s var(--ease),
+		color 0.35s var(--ease),
+		border-color 0.35s var(--ease);
+}
+.btn:hover {
+	background: var(--ink);
+	color: var(--bg);
+	border-color: var(--ink);
+}
+.btn-solid {
+	background: var(--crimson);
+	color: var(--ink);
+	border-color: var(--crimson);
+}
+.btn-solid:hover {
+	background: var(--maroon);
+	border-color: var(--maroon);
+	color: var(--ink);
+}
+
+.arrow-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 14px;
+	font-weight: 500;
+	padding-bottom: 4px;
+	border-bottom: 1px solid var(--line-2);
+	transition: border-color 0.3s;
+}
+.arrow-link:hover {
+	border-color: var(--flame);
+}
+.arrow-link svg {
+	transition: transform 0.3s var(--ease);
+}
+.arrow-link:hover svg {
+	transform: translateX(4px);
+}
+
+/* reveal on scroll (see $lib/reveal.ts) */
+.reveal {
+	opacity: 0;
+	transform: translateY(28px);
+	transition:
+		opacity 1s var(--ease),
+		transform 1s var(--ease);
+}
+.reveal.in {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+	.reveal {
+		opacity: 1;
+		transform: none;
+	}
+}
