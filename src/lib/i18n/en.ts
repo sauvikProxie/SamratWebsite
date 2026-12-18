@@ -23,7 +23,8 @@ export const en = {
 		langAria: 'Switch language'
 	},
 	hero: {
-		imageAlt: 'A shared Indian feast in copper bowls with naan and curry',
+		imageAlt:
+			'A table at Samrat: a plate of grilled chicken with salad, garlic naan and a karahi of curry beside wine glasses',
 		taglineA: 'Authentic Indian cooking in the heart of Amsterdam — ',
 		taglineEm: 'live life with a little spice',
 		taglineB: '.',
@@ -107,8 +108,9 @@ export const en = {
 		headingA: 'Real Indian flavour, ',
 		headingEm: 'Amsterdam',
 		headingB: ' warmth',
-		imageAlt: 'Samrat dining room with brass vessels on wooden shelves',
-		caption: 'The dining room',
+		imageAlt:
+			'Two skewers of charred chicken tikka just lifted from the tandoor in the Samrat kitchen',
+		caption: 'Fresh from the tandoor',
 		chapters: [
 			{
 				when: 'Kitchen',
@@ -131,10 +133,16 @@ export const en = {
 	gallery: {
 		aria: 'Gallery',
 		items: [
-			{ alt: 'A table full of Indian dishes', cap: 'Sharing plates' },
-			{ alt: 'Warm dining room with wooden windows', cap: 'The room' },
-			{ alt: 'Lamb biryani with raita', cap: 'Dum biryani' },
-			{ alt: 'Piles of ground spices', cap: 'Spices from India' }
+			{
+				alt: 'A table for two with a sizzling tandoori mixed grill, chicken korma and two mango lassis',
+				cap: 'A table for two'
+			},
+			{ alt: 'Chicken tikka roasting on skewers inside the clay oven', cap: 'Inside the tandoor' },
+			{
+				alt: 'A gloved hand lifting a skewer of chicken coated in red tandoori marinade',
+				cap: 'Marinated by hand'
+			},
+			{ alt: 'Bottles lined up along the shelves of the Samrat bar', cap: 'At the bar' }
 		]
 	},
 	reviews: {

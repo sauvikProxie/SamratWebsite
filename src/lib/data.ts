@@ -1,3 +1,5 @@
+import type { AssetPath } from '$app/types';
+
 // Site content — sourced from samratrestaurant.nl (homepage, EN homepage, food menu) and public listings, Dec 2026.
 
 export const site = {
@@ -59,23 +61,22 @@ export type Dish = {
 	veg?: boolean;
 	house?: boolean;
 	heat?: Heat;
-	img?: string;
 };
+/** A photo clipped into a menu category; `dishes` must be names from that category (used for the translated caption). */
+export type MenuPhoto = { src: AssetPath; dishes: string[]; pos?: string };
 export type MenuCategory = {
 	id: string;
 	label: string;
 	note?: string;
-	img: string;
+	photo?: MenuPhoto;
 	dishes: Dish[];
 };
-
-const ROAST = '/images/curry-dark.jpg';
 
 export const menu: MenuCategory[] = [
 	{
 		id: 'starters',
 		label: 'Starters',
-		img: '/images/samosa.jpg',
+		photo: { src: 'images/menu-mixed-platter.webp', dishes: ['Mixed Platter'], pos: '50% 55%' },
 		dishes: [
 			{ name: 'Mulligatawny Soup', desc: 'Chicken and lentil soup.', price: '€ 5.75' },
 			{ name: 'Chicken Soup', price: '€ 5.75' },
@@ -90,8 +91,7 @@ export const menu: MenuCategory[] = [
 				name: 'Samosa',
 				desc: 'Mixed vegetables with spices in pastry, fried and served with salad and sauce.',
 				price: '€ 6.50',
-				veg: true,
-				img: '/images/samosa.jpg'
+				veg: true
 			},
 			{
 				name: 'Seekh Kebab',
@@ -109,8 +109,7 @@ export const menu: MenuCategory[] = [
 			{
 				name: 'Mixed Platter',
 				desc: 'Chicken wings, pepper chicken tikka, seekh kebab and butterfly prawns.',
-				price: '€ 15.50',
-				img: '/images/feast-spread.jpg'
+				price: '€ 15.50'
 			},
 			{
 				name: 'Paneer Pakora',
@@ -133,7 +132,11 @@ export const menu: MenuCategory[] = [
 		id: 'tandoori',
 		label: 'Tandoori',
 		note: 'Grilled in the tandoor. Served with rice, salad and aloo matar.',
-		img: '/images/feast-spread.jpg',
+		photo: {
+			src: 'images/menu-mixed-grill.webp',
+			dishes: ['Tandoori Mixed Grill'],
+			pos: '70% 55%'
+		},
 		dishes: [
 			{
 				name: 'Tandoori Chicken',
@@ -172,8 +175,7 @@ export const menu: MenuCategory[] = [
 				name: 'Paneer Tikka Tandoori',
 				desc: 'House-made paneer, grilled.',
 				price: '€ 24.50',
-				veg: true,
-				img: '/images/hero-dish.jpg'
+				veg: true
 			},
 			{ name: 'Soya Chaap Tandoori', desc: 'Grilled soya chaap.', price: '€ 22.50', veg: true }
 		]
@@ -182,14 +184,17 @@ export const menu: MenuCategory[] = [
 		id: 'biryani',
 		label: 'Biryani',
 		note: 'Rice cooked together with medium spices. Served with salad and raita.',
-		img: '/images/biryani-plate.jpg',
+		photo: {
+			src: 'images/menu-biryani.webp',
+			dishes: ['Vegetable Biryani', 'Chicken Tikka Biryani'],
+			pos: '50% 50%'
+		},
 		dishes: [
 			{
 				name: 'Chicken Tikka Biryani',
 				desc: 'Boneless chicken cooked with rice.',
 				price: '€ 21.50',
-				heat: 'Medium',
-				img: '/images/biryani.jpg'
+				heat: 'Medium'
 			},
 			{
 				name: 'Lamb Biryani',
@@ -229,7 +234,7 @@ export const menu: MenuCategory[] = [
 		id: 'chicken',
 		label: 'Chicken curries',
 		note: 'Served with rice and salad.',
-		img: '/images/curry-naan.jpg',
+		photo: { src: 'images/menu-kurma.webp', dishes: ['Chicken Kurma'], pos: '40% 50%' },
 		dishes: [
 			{
 				name: 'Chicken Kurma',
@@ -248,8 +253,7 @@ export const menu: MenuCategory[] = [
 			{
 				name: 'Butter Chicken',
 				desc: 'Creamy tomato and butter sauce.',
-				price: '€ 22.50',
-				img: '/images/curry-naan.jpg'
+				price: '€ 22.50'
 			},
 			{ name: 'Mango Chicken', desc: 'Sweet mango sauce.', price: '€ 22.50', heat: 'Mild' },
 			{ name: 'Chicken Curry', desc: 'A light, classic curry.', price: '€ 19.50' },
@@ -288,7 +292,6 @@ export const menu: MenuCategory[] = [
 		id: 'lamb',
 		label: 'Lamb curries',
 		note: 'Served with rice and salad.',
-		img: '/images/curry-table.jpg',
 		dishes: [
 			{
 				name: 'Lamb Korma',
@@ -296,7 +299,7 @@ export const menu: MenuCategory[] = [
 				price: '€ 22.50',
 				heat: 'Very mild'
 			},
-			{ name: 'Lamb Rogan Josh', price: '€ 21.50', heat: 'Medium', img: '/images/curry-table.jpg' },
+			{ name: 'Lamb Rogan Josh', price: '€ 21.50', heat: 'Medium' },
 			{ name: 'Lamb Chop Masala', price: '€ 22.50', heat: 'Medium-hot' },
 			{
 				name: 'Lamb Chilli Masala',
@@ -342,7 +345,6 @@ export const menu: MenuCategory[] = [
 		id: 'seafood',
 		label: 'Prawn & fish',
 		note: 'Served with rice and salad. Fish curries are made with tilapia.',
-		img: ROAST,
 		dishes: [
 			{ name: 'King Prawn Kurma', desc: 'Creamy and mild.', price: '€ 23.50', heat: 'Very mild' },
 			{ name: 'King Prawn Masala', price: '€ 23.50', heat: 'Medium-hot' },
@@ -372,7 +374,7 @@ export const menu: MenuCategory[] = [
 		id: 'vegetarian',
 		label: 'Vegetarian',
 		note: 'Main course with rice and salad, or as a side dish.',
-		img: '/images/dal-naan.jpg',
+		photo: { src: 'images/menu-dal-makhani.webp', dishes: ['Dal Makhani'], pos: '50% 55%' },
 		dishes: [
 			{
 				name: 'Shahi Paneer',
@@ -432,8 +434,7 @@ export const menu: MenuCategory[] = [
 				price: '€ 21.50',
 				sidePrice: '€ 12.50',
 				veg: true,
-				heat: 'Medium-hot',
-				img: '/images/dal-naan.jpg'
+				heat: 'Medium-hot'
 			},
 			{ name: 'Soya Chaap Masala', price: '€ 21.50', sidePrice: '€ 11.50', veg: true },
 			{
@@ -544,10 +545,10 @@ export const menu: MenuCategory[] = [
 	{
 		id: 'sides',
 		label: 'Rice, breads & sides',
-		img: '/images/tandoor-bread.jpg',
+		photo: { src: 'images/menu-methi-paratha.webp', dishes: ['Methi Paratha'], pos: '50% 65%' },
 		dishes: [
-			{ name: 'Naan', price: '€ 3.75', veg: true, img: '/images/tandoor-bread.jpg' },
-			{ name: 'Garlic Naan', price: '€ 4.50', veg: true, img: '/images/tandoor-bread.jpg' },
+			{ name: 'Naan', price: '€ 3.75', veg: true },
+			{ name: 'Garlic Naan', price: '€ 4.50', veg: true },
 			{ name: 'Cheese Naan', price: '€ 4.50', veg: true },
 			{
 				name: 'Peshwari Naan',
@@ -583,7 +584,6 @@ export const menu: MenuCategory[] = [
 	{
 		id: 'desserts',
 		label: 'Desserts',
-		img: '/images/spice-market.jpg',
 		dishes: [
 			{ name: 'Gulab Jamun', desc: 'Milk dumplings in syrup.', price: '€ 6.50', veg: true },
 			{

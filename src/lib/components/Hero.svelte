@@ -15,7 +15,21 @@
 
 <section class="hero">
 	<div class="hero-media">
-		<img src={asset('images/feast-hands.jpg')} alt={t.hero.imageAlt} />
+		<picture>
+			<source
+				media="(max-width: 680px) and (orientation: portrait)"
+				srcset={asset('images/hero-table-portrait.webp')}
+			/>
+			<img
+				src={asset('images/hero-table-2400.webp')}
+				srcset="{asset('images/hero-table-1280.webp')} 1280w, {asset(
+					'images/hero-table-2400.webp'
+				)} 2400w"
+				sizes="100vw"
+				alt={t.hero.imageAlt}
+				fetchpriority="high"
+			/>
+		</picture>
 	</div>
 	<div class="hero-content">
 		<div class="hero-tagline">
@@ -65,15 +79,22 @@
 		flex-direction: column;
 		justify-content: flex-end;
 	}
-	.hero-media {
+	.hero-media,
+	.hero-media picture {
 		position: absolute;
 		inset: 0;
+	}
+	@media (max-width: 680px) and (orientation: portrait) {
+		.hero-media img {
+			object-position: 50% 35%;
+		}
 	}
 	.hero-media img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		object-position: 50% 40%;
+		/* keep the plate and karahi clear of the title band at the bottom */
+		object-position: 50% 62%;
 		transform: scale(1.08);
 		animation: heroZoom 2.4s var(--ease) forwards;
 	}

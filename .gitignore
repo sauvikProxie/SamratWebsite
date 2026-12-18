@@ -22,3 +22,7 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Source assets (originals kept locally; web copies live in static/)
+/Fonts to be used/
+/Images/

@@ -5,10 +5,10 @@
 
 	const { t } = useI18n();
 	const base = [
-		{ cls: 'g1', src: asset('images/feast-spread.jpg') },
-		{ cls: 'g2', src: asset('images/interior-heritage.jpg') },
-		{ cls: 'g3', src: asset('images/biryani-plate.jpg') },
-		{ cls: 'g4', src: asset('images/spice-market.jpg') }
+		{ cls: 'g1', src: asset('images/gallery-table-for-two.webp'), pos: '50% 60%' },
+		{ cls: 'g2', src: asset('images/gallery-tandoor.webp'), pos: '55% 70%' },
+		{ cls: 'g3', src: asset('images/gallery-marinade.webp'), pos: '50% 45%' },
+		{ cls: 'g4', src: asset('images/gallery-bar.webp'), pos: '50% 55%' }
 	];
 	const items = base.map((b, i) => ({ ...b, ...t.gallery.items[i] }));
 </script>
@@ -17,7 +17,7 @@
 	<div class="gallery-grid">
 		{#each items as g (g.src)}
 			<figure class="{g.cls} reveal" use:reveal>
-				<img src={g.src} alt={g.alt} loading="lazy" />
+				<img src={g.src} alt={g.alt} loading="lazy" style:object-position={g.pos} />
 				<figcaption class="label">{g.cap}</figcaption>
 			</figure>
 		{/each}

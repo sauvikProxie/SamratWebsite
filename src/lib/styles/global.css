@@ -7,6 +7,21 @@
  *   skin salmon             #F08A80
  *   beard near-black        #201818
  */
+@font-face {
+	font-family: 'Cheltenham BT';
+	src: url('/fonts/CheltenhamBT.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Gill Sans Nova';
+	src: url('/fonts/GillSansNova-SemiBold.ttf') format('truetype');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
 :root {
 	/* surfaces: maroon-tinted blacks (from the beard + shadow maroon) */
 	--bg: #150c0b;
@@ -29,11 +44,12 @@
 	--saffron: #e9a440; /* turmeric — used very sparingly */
 	--accent: var(--flame);
 
-	/* Rozha One: high-contrast display face from the Indian Type Foundry.
-	   Newsreader: a bookish text serif, so the site reads like a printed menu.
+	/* Cheltenham BT: headlines and body copy, so the site reads like a printed menu.
+	   Gill Sans Nova: the navigation bar.
 	   Kalam: handwriting, used sparingly for little notes. */
-	--display: 'Rozha One', 'Times New Roman', serif;
-	--serif: 'Newsreader', Georgia, serif;
+	--display: 'Cheltenham BT', Georgia, 'Times New Roman', serif;
+	--serif: 'Cheltenham BT', Georgia, serif;
+	--nav: 'Gill Sans Nova', 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
 	--sans: var(--serif);
 	--mono: var(--serif);
 	--hand: 'Kalam', 'Comic Sans MS', cursive;

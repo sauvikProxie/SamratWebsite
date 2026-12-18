@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { menu, setMenu, site, type Heat } from '../data';
 	import { reveal } from '../reveal';
 	import Arrow from './Arrow.svelte';
@@ -128,6 +129,20 @@
 				{#if active === cat.id}
 					{@const ctr = t.menu?.[cat.id]}
 					<div class="menu-panel" role="tabpanel">
+						{#if cat.photo}
+							{@const caption = cat.photo.dishes
+								.map((n) => ctr?.dishes[cat.dishes.findIndex((d) => d.name === n)]?.name ?? n)
+								.join(' & ')}
+							<figure class="cat-photo">
+								<img
+									src={asset(cat.photo.src)}
+									alt={caption}
+									loading="lazy"
+									style:object-position={cat.photo.pos}
+								/>
+								<figcaption class="hand">{caption}</figcaption>
+							</figure>
+						{/if}
 						{#if ctr?.note ?? cat.note}<p class="cat-note">{ctr?.note ?? cat.note}</p>{/if}
 						<div class="dishes">
 							{#each cat.dishes as d, di (d.name)}
@@ -350,6 +365,29 @@
 		from {
 			opacity: 0;
 		}
+	}
+	/* A photo print clipped into the menu page: paper border, slight tilt, pencilled caption */
+	.cat-photo {
+		position: relative;
+		max-width: 680px;
+		margin: 48px auto 8px;
+		padding: 10px 10px 0;
+		background: var(--ink);
+		transform: rotate(-0.8deg);
+		box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+	}
+	.cat-photo img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 8;
+		object-fit: cover;
+	}
+	.cat-photo figcaption {
+		padding: 6px 4px 8px;
+		font-size: 20px;
+		line-height: 1.2;
+		color: var(--bg);
+		text-align: right;
 	}
 	.cat-note {
 		text-align: center;

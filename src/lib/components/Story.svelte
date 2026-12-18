@@ -12,7 +12,11 @@
 		<div class="story-media reveal" use:reveal>
 			<figure>
 				<div class="frame">
-					<img src={asset('images/interior-brass.jpg')} alt={t.story.imageAlt} />
+					<img
+						src={asset('images/kitchen-tikka-skewers.webp')}
+						alt={t.story.imageAlt}
+						loading="lazy"
+					/>
 				</div>
 				<figcaption>
 					<span class="label">{t.story.caption}</span><span class="label">

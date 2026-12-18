@@ -24,7 +24,8 @@ export const nl: Dict = {
 		langAria: 'Taal wijzigen'
 	},
 	hero: {
-		imageAlt: 'Een gedeeld Indiaas feestmaal in koperen schalen met naan en curry',
+		imageAlt:
+			'Een tafel bij Samrat: een bord gegrilde kip met salade, knoflooknaan en een karahi met curry naast wijnglazen',
 		taglineA: 'Authentiek Indiaas koken in het hart van Amsterdam — ',
 		taglineEm: 'leef het leven met een beetje pit',
 		taglineB: '.',
@@ -108,8 +109,9 @@ export const nl: Dict = {
 		headingA: 'Echte Indiase smaken, ',
 		headingEm: 'Amsterdamse',
 		headingB: ' warmte',
-		imageAlt: 'Eetzaal van Samrat met messing vaten op houten planken',
-		caption: 'De eetzaal',
+		imageAlt:
+			'Twee spiesen met geblakerde chicken tikka, net uit de tandoor in de keuken van Samrat',
+		caption: 'Vers uit de tandoor',
 		chapters: [
 			{
 				when: 'Keuken',
@@ -132,10 +134,16 @@ export const nl: Dict = {
 	gallery: {
 		aria: 'Galerij',
 		items: [
-			{ alt: 'Een tafel vol Indiase gerechten', cap: 'Gerechten om te delen' },
-			{ alt: 'Warme eetzaal met houten ramen', cap: 'De zaal' },
-			{ alt: 'Lamsbiryani met raita', cap: 'Dum biryani' },
-			{ alt: 'Bergjes gemalen specerijen', cap: 'Specerijen uit India' }
+			{
+				alt: 'Een tafel voor twee met een sissende tandoori mixed grill, kip korma en twee mango lassi’s',
+				cap: 'Een tafel voor twee'
+			},
+			{ alt: 'Chicken tikka aan spiesen in de kleioven', cap: 'In de tandoor' },
+			{
+				alt: 'Een hand in een handschoen tilt een spies met kip in rode tandoorimarinade op',
+				cap: 'Met de hand gemarineerd'
+			},
+			{ alt: 'Flessen op de planken van de bar van Samrat', cap: 'Aan de bar' }
 		]
 	},
 	reviews: {

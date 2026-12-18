@@ -73,6 +73,8 @@
 			border-color 0.4s,
 			height 0.4s var(--ease);
 		border-bottom: 1px solid transparent;
+		font-family: var(--nav);
+		font-weight: 600;
 	}
 	.nav.scrolled {
 		background: rgba(var(--bg-rgb), 0.82);
@@ -84,8 +86,8 @@
 	.nav-links {
 		display: flex;
 		gap: 30px;
-		font-size: 17px;
-		font-style: italic;
+		font-size: 16px;
+		letter-spacing: 0.02em;
 		color: var(--ink-2);
 	}
 	.nav-links a {
@@ -198,9 +200,9 @@
 		pointer-events: auto;
 	}
 	.mobile-menu a {
-		font-family: var(--display);
-		font-size: 48px;
-		font-weight: 400;
+		font-family: var(--nav);
+		font-size: 40px;
+		font-weight: 600;
 		line-height: 1.15;
 	}
 	.mobile-menu a:hover {
