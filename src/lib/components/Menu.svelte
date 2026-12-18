@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
+	import type { AssetPath } from '$app/types';
 	import { menu, setMenu, site, type Heat } from '../data';
+	import { dishImages } from '../dish-images';
 	import { reveal } from '../reveal';
 	import Arrow from './Arrow.svelte';
 	import { useI18n, fmt } from '../i18n';
@@ -30,6 +32,7 @@
 	};
 	const select = (i: number, focus = false) => {
 		active = menu[i].id;
+		show = false;
 		const b = tabEls[i];
 		if (!b) return;
 		if (focus) b.focus();
@@ -59,6 +62,68 @@
 		const ro = new ResizeObserver(updateEdges);
 		ro.observe(rail);
 		return () => ro.disconnect();
+	});
+
+	const imgFor = (name: string) => {
+		const f = dishImages[name];
+		return f ? asset(`images/dishes/${f}` as AssetPath) : null;
+	};
+
+	// Cursor-follow dish preview: a small photo print trails the pointer while hovering a dish.
+	let preview = $state<{ src: string; name: string } | null>(null);
+	let show = $state(false);
+	let card: HTMLDivElement;
+
+	$effect(() => {
+		const fine = matchMedia('(hover: hover) and (pointer: fine)');
+		if (!fine.matches) return;
+		const W = 260 / 2 + 24;
+		let tx = 0,
+			ty = 0,
+			cx = 0,
+			cy = 0,
+			rot = 0,
+			raf = 0,
+			started = false;
+		const move = (e: MouseEvent) => {
+			// sit to the right of the cursor, or to the left near the right edge
+			const right = e.clientX + 170 + W < innerWidth;
+			tx = e.clientX + (right ? 170 : -170);
+			ty = Math.min(Math.max(e.clientY, 190), innerHeight - 190);
+			if (!started) {
+				cx = tx;
+				cy = ty;
+				started = true;
+			}
+		};
+		const follow = () => {
+			const dx = (tx - cx) * 0.14;
+			cx += dx;
+			cy += (ty - cy) * 0.14;
+			// lean slightly into the direction of travel
+			rot += (Math.max(-8, Math.min(8, dx * 0.35)) - rot) * 0.12;
+			card.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) rotate(${rot - 1.5}deg)`;
+			raf = requestAnimationFrame(follow);
+		};
+		window.addEventListener('mousemove', move, { passive: true });
+		raf = requestAnimationFrame(follow);
+		return () => {
+			window.removeEventListener('mousemove', move);
+			cancelAnimationFrame(raf);
+		};
+	});
+
+	// Warm the cache for the open category so the preview never pops in blank.
+	$effect(() => {
+		const cat = menu.find((c) => c.id === active);
+		if (!cat || !matchMedia('(hover: hover)').matches) return;
+		const id = setTimeout(() => {
+			for (const d of cat.dishes) {
+				const src = imgFor(d.name);
+				if (src) new Image().src = src;
+			}
+		}, 300);
+		return () => clearTimeout(id);
 	});
 
 	// A few slightly different hand-drawn strokes, so the underline never looks stamped.
@@ -129,58 +194,57 @@
 				{#if active === cat.id}
 					{@const ctr = t.menu?.[cat.id]}
 					<div class="menu-panel" role="tabpanel">
-						{#if cat.photo}
-							{@const caption = cat.photo.dishes
-								.map((n) => ctr?.dishes[cat.dishes.findIndex((d) => d.name === n)]?.name ?? n)
-								.join(' & ')}
-							<figure class="cat-photo">
-								<img
-									src={asset(cat.photo.src)}
-									alt={caption}
-									loading="lazy"
-									style:object-position={cat.photo.pos}
-								/>
-								<figcaption class="hand">{caption}</figcaption>
-							</figure>
-						{/if}
 						{#if ctr?.note ?? cat.note}<p class="cat-note">{ctr?.note ?? cat.note}</p>{/if}
 						<div class="dishes">
 							{#each cat.dishes as d, di (d.name)}
 								{@const lvl = d.heat ? heatLevel[d.heat] : 0}
-								<article class="dish">
-									<div class="dish-line">
-										<h3>
-											{ctr?.dishes[di]?.name ?? d.name}{#if d.veg}<abbr
-													class="veg"
-													title={t.menuSection.veg}
-												>
-													v
-												</abbr>{/if}
-										</h3>
-										<span class="leader" aria-hidden="true"></span>
-										<span class="price">{d.price}</span>
+								{@const name = ctr?.dishes[di]?.name ?? d.name}
+								{@const img = imgFor(d.name)}
+								<article
+									class="dish"
+									class:has-img={img}
+									onmouseenter={() => {
+										if (img) {
+											preview = { src: img, name };
+											show = true;
+										}
+									}}
+									onmouseleave={() => (show = false)}
+								>
+									{#if img}<img class="thumb" src={img} alt="" loading="lazy" />{/if}
+									<div class="dish-body">
+										<div class="dish-line">
+											<h3>
+												{name}{#if d.veg}<abbr class="veg" title={t.menuSection.veg}> v </abbr>{/if}
+											</h3>
+											<span class="leader" aria-hidden="true"></span>
+											<span class="price">{d.price}</span>
+										</div>
+										{#if d.house}<span class="hand house">{t.menuSection.house}</span>{/if}
+										{#if ctr?.dishes[di]?.desc ?? d.desc}
+											<p class="desc">{ctr?.dishes[di]?.desc ?? d.desc}</p>
+										{/if}
+										{#if d.heat || d.sidePrice}
+											<p class="extras">
+												{#if d.heat}<span
+														class="heat"
+														title={fmt(t.menuSection.spice, { level: t.heat[d.heat] })}
+													>
+														{#each Array(lvl) as _, k (k)}<svg
+																viewBox="0 0 16 16"
+																aria-hidden="true"
+															>
+																<path
+																	d="M11.5 1.5c-.6.8-.7 1.6-.4 2.4C8 4.3 6.5 6.8 5.4 9.4 4.4 11.6 3 13 1 13.6c2.6 1.4 6.6 1 9.2-1.6 2.3-2.3 3.1-5 2.6-7.4.7-.4 1.1-1.1 1-1.9-.6.5-1.3.6-1.9.4-.1-.6.1-1.2.6-1.6z"
+																/>
+															</svg>{/each}{t.heat[d.heat]}
+													</span>{/if}
+												{#if d.sidePrice}<span class="side">
+														{fmt(t.menuSection.side, { price: d.sidePrice })}
+													</span>{/if}
+											</p>
+										{/if}
 									</div>
-									{#if d.house}<span class="hand house">{t.menuSection.house}</span>{/if}
-									{#if ctr?.dishes[di]?.desc ?? d.desc}
-										<p class="desc">{ctr?.dishes[di]?.desc ?? d.desc}</p>
-									{/if}
-									{#if d.heat || d.sidePrice}
-										<p class="extras">
-											{#if d.heat}<span
-													class="heat"
-													title={fmt(t.menuSection.spice, { level: t.heat[d.heat] })}
-												>
-													{#each Array(lvl) as _, k (k)}<svg viewBox="0 0 16 16" aria-hidden="true">
-															<path
-																d="M11.5 1.5c-.6.8-.7 1.6-.4 2.4C8 4.3 6.5 6.8 5.4 9.4 4.4 11.6 3 13 1 13.6c2.6 1.4 6.6 1 9.2-1.6 2.3-2.3 3.1-5 2.6-7.4.7-.4 1.1-1.1 1-1.9-.6.5-1.3.6-1.9.4-.1-.6.1-1.2.6-1.6z"
-															/>
-														</svg>{/each}{t.heat[d.heat]}
-												</span>{/if}
-											{#if d.sidePrice}<span class="side">
-													{fmt(t.menuSection.side, { price: d.sidePrice })}
-												</span>{/if}
-										</p>
-									{/if}
 								</article>
 							{/each}
 						</div>
@@ -198,6 +262,17 @@
 		</div>
 	</div>
 </section>
+
+<div class="cursor-img" class:show aria-hidden="true" bind:this={card}>
+	{#if preview}
+		<div class="print">
+			<div class="frame">
+				{#key preview.src}<img src={preview.src} alt="" />{/key}
+			</div>
+			<span class="hand">{preview.name}</span>
+		</div>
+	{/if}
+</div>
 
 <style>
 	.menu {
@@ -366,29 +441,6 @@
 			opacity: 0;
 		}
 	}
-	/* A photo print clipped into the menu page: paper border, slight tilt, pencilled caption */
-	.cat-photo {
-		position: relative;
-		max-width: 680px;
-		margin: 48px auto 8px;
-		padding: 10px 10px 0;
-		background: var(--ink);
-		transform: rotate(-0.8deg);
-		box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
-	}
-	.cat-photo img {
-		display: block;
-		width: 100%;
-		aspect-ratio: 16 / 8;
-		object-fit: cover;
-	}
-	.cat-photo figcaption {
-		padding: 6px 4px 8px;
-		font-size: 20px;
-		line-height: 1.2;
-		color: var(--bg);
-		text-align: right;
-	}
 	.cat-note {
 		text-align: center;
 		font-style: italic;
@@ -405,6 +457,53 @@
 		position: relative;
 		padding: 20px 0;
 		break-inside: avoid;
+		transition: opacity 0.35s var(--ease);
+	}
+	.dish-body {
+		transition: transform 0.35s var(--ease);
+	}
+	.thumb {
+		display: none;
+	}
+	/* Hovering a dish quietly dims the rest of the page and nudges the one you're reading */
+	@media (hover: hover) and (pointer: fine) {
+		.dishes:hover .dish {
+			opacity: 0.45;
+		}
+		.dishes .dish:hover {
+			opacity: 1;
+		}
+		.dish.has-img:hover .dish-body {
+			transform: translateX(8px);
+		}
+		.dish.has-img:hover h3 {
+			color: var(--salmon);
+		}
+		.dish h3 {
+			transition: color 0.25s;
+		}
+	}
+	/* Touch screens have no hover, so each dish carries a small print of its photo instead */
+	@media (hover: none), (pointer: coarse) {
+		.dish.has-img {
+			display: grid;
+			grid-template-columns: 64px 1fr;
+			gap: 16px;
+			align-items: start;
+		}
+		.thumb {
+			display: block;
+			width: 64px;
+			aspect-ratio: 4 / 5;
+			object-fit: cover;
+			margin-top: 4px;
+			border: 3px solid var(--ink);
+			transform: rotate(-2deg);
+			box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+		}
+		.dish:nth-child(even) .thumb {
+			transform: rotate(1.5deg);
+		}
 	}
 	.dish-line {
 		display: flex;
@@ -482,6 +581,67 @@
 	}
 	.side {
 		font-style: italic;
+	}
+
+	/* ── Cursor-follow preview: a photo print with a pencilled caption ── */
+	.cursor-img {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 40;
+		pointer-events: none;
+		will-change: transform;
+	}
+	.print {
+		width: 260px;
+		padding: 8px 8px 0;
+		background: var(--ink);
+		box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+		opacity: 0;
+		transform: scale(0.85);
+		transition:
+			opacity 0.35s var(--ease),
+			transform 0.35s var(--ease);
+	}
+	.cursor-img.show .print {
+		opacity: 1;
+		transform: scale(1);
+	}
+	.frame {
+		position: relative;
+		aspect-ratio: 4 / 5;
+		overflow: hidden;
+		background: var(--bg);
+	}
+	.frame img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		animation: develop 0.45s var(--ease);
+	}
+	@keyframes develop {
+		from {
+			opacity: 0;
+			transform: scale(1.08);
+		}
+	}
+	.print span {
+		display: block;
+		padding: 5px 2px 7px;
+		font-size: 18px;
+		line-height: 1.2;
+		color: var(--bg);
+		text-align: right;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	@media (hover: none), (pointer: coarse) {
+		.cursor-img {
+			display: none;
+		}
 	}
 
 	.menu-foot {

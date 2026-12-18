@@ -1,5 +1,3 @@
-import type { AssetPath } from '$app/types';
-
 // Site content — sourced from samratrestaurant.nl (homepage, EN homepage, food menu) and public listings, Dec 2026.
 
 export const site = {
@@ -62,13 +60,10 @@ export type Dish = {
 	house?: boolean;
 	heat?: Heat;
 };
-/** A photo clipped into a menu category; `dishes` must be names from that category (used for the translated caption). */
-export type MenuPhoto = { src: AssetPath; dishes: string[]; pos?: string };
 export type MenuCategory = {
 	id: string;
 	label: string;
 	note?: string;
-	photo?: MenuPhoto;
 	dishes: Dish[];
 };
 
@@ -76,7 +71,6 @@ export const menu: MenuCategory[] = [
 	{
 		id: 'starters',
 		label: 'Starters',
-		photo: { src: 'images/menu-mixed-platter.webp', dishes: ['Mixed Platter'], pos: '50% 55%' },
 		dishes: [
 			{ name: 'Mulligatawny Soup', desc: 'Chicken and lentil soup.', price: '€ 5.75' },
 			{ name: 'Chicken Soup', price: '€ 5.75' },
@@ -132,11 +126,6 @@ export const menu: MenuCategory[] = [
 		id: 'tandoori',
 		label: 'Tandoori',
 		note: 'Grilled in the tandoor. Served with rice, salad and aloo matar.',
-		photo: {
-			src: 'images/menu-mixed-grill.webp',
-			dishes: ['Tandoori Mixed Grill'],
-			pos: '70% 55%'
-		},
 		dishes: [
 			{
 				name: 'Tandoori Chicken',
@@ -184,11 +173,6 @@ export const menu: MenuCategory[] = [
 		id: 'biryani',
 		label: 'Biryani',
 		note: 'Rice cooked together with medium spices. Served with salad and raita.',
-		photo: {
-			src: 'images/menu-biryani.webp',
-			dishes: ['Vegetable Biryani', 'Chicken Tikka Biryani'],
-			pos: '50% 50%'
-		},
 		dishes: [
 			{
 				name: 'Chicken Tikka Biryani',
@@ -234,7 +218,6 @@ export const menu: MenuCategory[] = [
 		id: 'chicken',
 		label: 'Chicken curries',
 		note: 'Served with rice and salad.',
-		photo: { src: 'images/menu-kurma.webp', dishes: ['Chicken Kurma'], pos: '40% 50%' },
 		dishes: [
 			{
 				name: 'Chicken Kurma',
@@ -374,7 +357,6 @@ export const menu: MenuCategory[] = [
 		id: 'vegetarian',
 		label: 'Vegetarian',
 		note: 'Main course with rice and salad, or as a side dish.',
-		photo: { src: 'images/menu-dal-makhani.webp', dishes: ['Dal Makhani'], pos: '50% 55%' },
 		dishes: [
 			{
 				name: 'Shahi Paneer',
@@ -545,7 +527,6 @@ export const menu: MenuCategory[] = [
 	{
 		id: 'sides',
 		label: 'Rice, breads & sides',
-		photo: { src: 'images/menu-methi-paratha.webp', dishes: ['Methi Paratha'], pos: '50% 65%' },
 		dishes: [
 			{ name: 'Naan', price: '€ 3.75', veg: true },
 			{ name: 'Garlic Naan', price: '€ 4.50', veg: true },
