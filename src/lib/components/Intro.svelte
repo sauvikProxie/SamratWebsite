@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { asset } from '$app/paths';
 	import { reveal } from '../reveal';
 	import { useI18n } from '../i18n';
 
@@ -12,15 +11,12 @@
 		<span class="label reveal" use:reveal>{t.intro.label}</span>
 		<p class="intro-text reveal" use:reveal>
 			{t.intro.a}
-			<span class="pill-img" style="background-image:url({asset('images/samosa.jpg')})"></span>
 			{t.intro.b}
-			<span class="pill-img" style="background-image:url({asset('images/tandoor-bread.jpg')})"
-			></span>
 			<span class="muted">{t.intro.muted}</span>
-			<span class="pill-img" style="background-image:url({asset('images/spice-market.jpg')})"
-			></span>
 			{t.intro.c}
 		</p>
+		<span></span>
+		<p class="hand ps reveal" use:reveal>{t.intro.ps}</p>
 	</div>
 	<div class="intro-foot">
 		<span></span>
@@ -40,26 +36,25 @@
 		gap: 40px;
 	}
 	.intro-text {
-		font-family: var(--display);
-		font-weight: 300;
-		font-size: clamp(34px, 4.6vw, 72px);
-		line-height: 1.08;
+		font-family: var(--serif);
+		font-size: clamp(30px, 3.7vw, 56px);
+		line-height: 1.2;
 		letter-spacing: -0.015em;
-		max-width: 18em;
+		max-width: 19em;
+	}
+	.intro-text::first-letter {
+		font-family: var(--display);
+		color: var(--salmon);
 	}
 	.muted {
+		font-style: italic;
 		color: var(--mute);
 	}
-	.pill-img {
-		display: inline-block;
-		width: 1.7em;
-		height: 0.82em;
-		border-radius: 999px;
-		vertical-align: -0.04em;
-		background-size: cover;
-		background-position: center;
-		margin: 0 0.06em;
-		box-shadow: 0 0 0 1px rgba(196, 52, 63, 0.5);
+	.ps {
+		margin-top: -8px;
+		font-size: clamp(20px, 1.8vw, 26px);
+		transform: rotate(-1.5deg);
+		transform-origin: left;
 	}
 	.intro-foot {
 		display: grid;
@@ -70,7 +65,7 @@
 		border-top: 1px solid var(--line);
 	}
 	.intro-foot div {
-		font-size: 15px;
+		font-size: 17px;
 		color: var(--ink-2);
 		max-width: 300px;
 	}
@@ -78,7 +73,7 @@
 		display: block;
 		font-family: var(--display);
 		font-weight: 400;
-		font-size: 28px;
+		font-size: 26px;
 		color: var(--ink);
 		margin-bottom: 6px;
 		line-height: 1.1;

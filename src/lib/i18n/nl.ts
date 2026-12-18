@@ -50,11 +50,12 @@ export const nl: Dict = {
 		long: ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag']
 	},
 	intro: {
-		label: '(01) — Het huis',
+		label: 'Het huis',
 		a: 'Een rustig, gezellig Indiaas restaurant',
 		b: 'tussen de Dam en de Nieuwmarkt, waar we tandoori en curries serveren',
 		muted: 'van het noorden van India tot het verre zuiden',
 		c: '— zodat u zich meteen thuis voelt.',
+		ps: 'p.s. niet gewend aan pittig? vraag het gerust, wij maken het milder',
 		points: [
 			{
 				title: 'Specerijen uit India',
@@ -71,7 +72,7 @@ export const nl: Dict = {
 		]
 	},
 	menuSection: {
-		label: '(02) — Menu',
+		label: 'Menu',
 		headingA: 'Het ',
 		headingEm: 'menu',
 		intro:
@@ -103,7 +104,7 @@ export const nl: Dict = {
 		'Extra hot': 'Extra pittig'
 	},
 	story: {
-		label: '(03) — Over Samrat',
+		label: 'Over Samrat',
 		headingA: 'Echte Indiase smaken, ',
 		headingEm: 'Amsterdamse',
 		headingB: ' warmte',
@@ -138,7 +139,7 @@ export const nl: Dict = {
 		]
 	},
 	reviews: {
-		label: '(04) — Gasten',
+		label: 'Gasten',
 		ratingAria: '{score} van de 5 sterren',
 		source: 'Beoordeling op {source}',
 		readAll: 'Alle reviews lezen',
@@ -146,7 +147,7 @@ export const nl: Dict = {
 		next: 'Volgende review'
 	},
 	visit: {
-		label: '(05) — Bezoek',
+		label: 'Bezoek',
 		headingA: 'Kom met ',
 		headingEm: 'trek',
 		intro:
@@ -193,7 +194,7 @@ export const nl: Dict = {
 		}
 	},
 	faq: {
-		label: '(06) — Vragen',
+		label: 'Vragen',
 		headingA: 'Goed om te ',
 		headingEm: 'weten',
 		aside:

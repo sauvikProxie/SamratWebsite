@@ -107,14 +107,13 @@
 		gap: 24px;
 		padding: 18px 0;
 		border-top: 1px solid var(--line-2);
-		font-size: 14px;
+		font-size: 16px;
 		color: var(--ink-2);
 	}
 	.hero-meta .label {
 		display: block;
-		margin-bottom: 4px;
-		color: var(--ink-2);
-		opacity: 0.7;
+		margin-bottom: 2px;
+		font-size: 15px;
 	}
 	.hero-meta strong {
 		font-weight: 400;
@@ -134,18 +133,18 @@
 	}
 	.hero-title {
 		font-family: var(--display);
-		font-weight: 300;
-		font-size: clamp(96px, 28vw, 520px);
-		line-height: 0.78;
-		letter-spacing: -0.035em;
-		margin-left: -0.04em;
+		font-weight: 400;
+		font-size: clamp(88px, 21vw, 380px);
+		line-height: 0.86;
+		letter-spacing: -0.02em;
+		margin-left: -0.03em;
 		overflow: hidden;
 		padding-bottom: 0.06em;
 	}
 	.hero-title span {
 		display: inline-block;
 		transform: translateY(100%);
-		animation: rise 1.4s 0.25s var(--ease) forwards;
+		animation: rise 1.1s 0.2s var(--ease) forwards;
 	}
 	@keyframes rise {
 		to {
@@ -160,10 +159,9 @@
 		margin-bottom: 28px;
 	}
 	.hero-tagline p {
-		font-family: var(--display);
-		font-size: clamp(22px, 2.2vw, 32px);
-		font-weight: 300;
-		line-height: 1.2;
+		font-family: var(--serif);
+		font-size: clamp(22px, 2.1vw, 30px);
+		line-height: 1.25;
 		max-width: 520px;
 	}
 	.hero-tagline em {

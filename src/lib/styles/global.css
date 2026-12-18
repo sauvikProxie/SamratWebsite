@@ -9,28 +9,37 @@
  */
 :root {
 	/* surfaces: maroon-tinted blacks (from the beard + shadow maroon) */
-	--bg: #140b0b;
-	--bg-2: #1c0f0f;
-	--bg-3: #261414;
-	--bg-rgb: 20, 11, 11;
+	--bg: #150c0b;
+	--bg-2: #1d1110;
+	--bg-3: #2a1715;
+	--bg-rgb: 21, 12, 11;
 
 	/* text: warm cream with a blush of the skin tone */
-	--ink: #f5e9e1;
-	--ink-2: #c9b3aa;
-	--mute: #8f7771;
-	--line: rgba(245, 233, 225, 0.12);
-	--line-2: rgba(245, 233, 225, 0.22);
+	--ink: #f3e6d8;
+	--ink-2: #cdb6a6;
+	--mute: #94786c;
+	--line: rgba(243, 230, 216, 0.14);
+	--line-2: rgba(243, 230, 216, 0.28);
 
 	/* brand */
 	--crimson: #c4343f; /* primary — solid fills, buttons, badges */
 	--maroon: #902828; /* deep — hover/pressed states */
 	--flame: #e0503f; /* feather — highlights, stars, underlines */
 	--salmon: #f08a80; /* skin — small accent text on dark */
+	--saffron: #e9a440; /* turmeric — used very sparingly */
 	--accent: var(--flame);
 
-	--display: 'Cormorant Garamond', 'Times New Roman', serif;
-	--sans: 'Geist', system-ui, sans-serif;
-	--mono: 'Geist Mono', ui-monospace, monospace;
+	/* Rozha One: high-contrast display face from the Indian Type Foundry.
+	   Newsreader: a bookish text serif, so the site reads like a printed menu.
+	   Kalam: handwriting, used sparingly for little notes. */
+	--display: 'Rozha One', 'Times New Roman', serif;
+	--serif: 'Newsreader', Georgia, serif;
+	--sans: var(--serif);
+	--mono: var(--serif);
+	--hand: 'Kalam', 'Comic Sans MS', cursive;
+
+	/* paper grain, laid over everything at low opacity */
+	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
 	--gutter: clamp(20px, 3.2vw, 48px);
 	--ease: cubic-bezier(0.2, 0.7, 0.1, 1);
@@ -49,11 +58,21 @@ html {
 body {
 	background: var(--bg);
 	color: var(--ink);
-	font-family: var(--sans);
+	font-family: var(--serif);
 	font-weight: 400;
-	font-size: 16px;
-	line-height: 1.6;
+	font-size: 17px;
+	line-height: 1.55;
 	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	pointer-events: none;
+	background-image: var(--grain);
+	opacity: 0.08;
 }
 body.menu-open {
 	overflow: hidden;
@@ -85,22 +104,31 @@ button {
 .container {
 	padding-inline: var(--gutter);
 }
+/* small section kickers: an italic aside, like a note in a menu margin */
 .label {
-	font-family: var(--mono);
-	font-size: 12px;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: var(--mute);
+	font-family: var(--serif);
+	font-style: italic;
+	font-size: 16px;
+	line-height: 1.4;
+	color: var(--salmon);
 }
 .display {
 	font-family: var(--display);
-	font-weight: 300;
-	letter-spacing: -0.015em;
-	line-height: 0.95;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	line-height: 1;
 }
 .display em {
+	font-family: var(--serif);
 	font-style: italic;
+	font-weight: 400;
+	letter-spacing: -0.03em;
 	color: var(--salmon);
+}
+.hand {
+	font-family: var(--hand);
+	color: var(--saffron);
+	line-height: 1.2;
 }
 
 /* buttons */
@@ -109,17 +137,16 @@ button {
 	align-items: center;
 	justify-content: center;
 	gap: 10px;
-	height: 48px;
-	padding: 0 24px;
-	font-size: 14px;
+	height: 50px;
+	padding: 0 26px;
+	font-size: 17px;
 	font-weight: 500;
-	letter-spacing: 0.01em;
 	border: 1px solid var(--line-2);
-	border-radius: 2px;
+	border-radius: 0;
 	transition:
-		background 0.35s var(--ease),
-		color 0.35s var(--ease),
-		border-color 0.35s var(--ease);
+		background 0.25s,
+		color 0.25s,
+		border-color 0.25s;
 }
 .btn:hover {
 	background: var(--ink);
@@ -128,22 +155,22 @@ button {
 }
 .btn-solid {
 	background: var(--crimson);
-	color: var(--ink);
+	color: #fff5ec;
 	border-color: var(--crimson);
 }
 .btn-solid:hover {
 	background: var(--maroon);
 	border-color: var(--maroon);
-	color: var(--ink);
+	color: #fff5ec;
 }
 
 .arrow-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
-	font-size: 14px;
-	font-weight: 500;
-	padding-bottom: 4px;
+	font-size: 18px;
+	font-style: italic;
+	padding-bottom: 3px;
 	border-bottom: 1px solid var(--line-2);
 	transition: border-color 0.3s;
 }
@@ -160,10 +187,10 @@ button {
 /* reveal on scroll (see $lib/reveal.ts) */
 .reveal {
 	opacity: 0;
-	transform: translateY(28px);
+	transform: translateY(10px);
 	transition:
-		opacity 1s var(--ease),
-		transform 1s var(--ease);
+		opacity 0.8s ease-out,
+		transform 0.8s ease-out;
 }
 .reveal.in {
 	opacity: 1;

@@ -83,8 +83,9 @@
 	}
 	.nav-links {
 		display: flex;
-		gap: 32px;
-		font-size: 14px;
+		gap: 30px;
+		font-size: 17px;
+		font-style: italic;
 		color: var(--ink-2);
 	}
 	.nav-links a {
@@ -119,16 +120,14 @@
 		gap: 24px;
 	}
 	.lang {
-		font-family: var(--mono);
-		font-size: 12px;
+		font-size: 15px;
 		color: var(--mute);
 	}
 	.lang a:hover {
 		color: var(--ink);
 	}
 	.mobile-menu .lang-m a {
-		font-family: var(--mono);
-		font-size: 14px;
+		font-size: 18px;
 		color: var(--salmon);
 	}
 	.lang b {
@@ -200,8 +199,8 @@
 	}
 	.mobile-menu a {
 		font-family: var(--display);
-		font-size: 52px;
-		font-weight: 300;
+		font-size: 48px;
+		font-weight: 400;
 		line-height: 1.15;
 	}
 	.mobile-menu a:hover {

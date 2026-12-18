@@ -221,28 +221,23 @@
 		gap: 16px;
 		padding: 11px 0;
 		border-bottom: 1px solid var(--line);
-		font-size: 15px;
+		font-size: 17px;
 		color: var(--ink-2);
 	}
 	.hours-list li span:last-child {
-		font-family: var(--mono);
-		font-size: 13px;
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 	.hours-list li.today {
 		color: var(--ink);
 	}
 	.badge {
 		font-style: normal;
-		font-family: var(--mono);
-		font-size: 10px;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--ink);
-		background: var(--crimson);
-		padding: 2px 6px;
+		font-family: var(--hand);
+		font-size: 15px;
+		color: var(--saffron);
 		margin-left: 10px;
-		border-radius: 2px;
-		vertical-align: 2px;
+		display: inline-block;
+		transform: rotate(-4deg);
 	}
 	.hours-note {
 		font-size: 13px;
@@ -305,11 +300,9 @@
 		grid-column: 1 / -1;
 	}
 	.field label {
-		font-family: var(--mono);
-		font-size: 11px;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--mute);
+		font-size: 15px;
+		font-style: italic;
+		color: var(--ink-2);
 	}
 	.field input,
 	.field select {
@@ -320,7 +313,7 @@
 		border: 1px solid var(--line-2);
 		border-radius: 2px;
 		font: inherit;
-		font-size: 15px;
+		font-size: 17px;
 		transition: border-color 0.25s;
 		color-scheme: dark;
 	}

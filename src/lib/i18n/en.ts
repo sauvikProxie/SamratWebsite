@@ -49,11 +49,12 @@ export const en = {
 		long: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 	},
 	intro: {
-		label: '(01) — The house',
+		label: 'The house',
 		a: 'A peaceful, cosy Indian restaurant',
 		b: 'between Dam Square and Nieuwmarkt, serving tandoori and curries',
 		muted: 'from the north of India to the far south',
 		c: '— made to feel like home.',
+		ps: 'p.s. new to spice? just ask, we’ll make it milder',
 		points: [
 			{
 				title: 'Spices from India',
@@ -70,7 +71,7 @@ export const en = {
 		]
 	},
 	menuSection: {
-		label: '(02) — Menu',
+		label: 'Menu',
 		headingA: 'The ',
 		headingEm: 'menu',
 		intro:
@@ -102,7 +103,7 @@ export const en = {
 		'Extra hot': 'Extra hot'
 	} as Record<Heat, string>,
 	story: {
-		label: '(03) — About Samrat',
+		label: 'About Samrat',
 		headingA: 'Real Indian flavour, ',
 		headingEm: 'Amsterdam',
 		headingB: ' warmth',
@@ -137,7 +138,7 @@ export const en = {
 		]
 	},
 	reviews: {
-		label: '(04) — Guests',
+		label: 'Guests',
 		ratingAria: '{score} out of 5 stars',
 		source: 'Rating on {source}',
 		readAll: 'Read all reviews',
@@ -145,7 +146,7 @@ export const en = {
 		next: 'Next review'
 	},
 	visit: {
-		label: '(05) — Visit',
+		label: 'Visit',
 		headingA: 'Come ',
 		headingEm: 'hungry',
 		intro:
@@ -192,7 +193,7 @@ export const en = {
 		}
 	},
 	faq: {
-		label: '(06) — Questions',
+		label: 'Questions',
 		headingA: 'Good to ',
 		headingEm: 'know',
 		aside:

@@ -59,7 +59,10 @@
 		z-index: 1;
 		position: absolute;
 		left: 16px;
-		bottom: 14px;
+		bottom: 12px;
+		font-family: var(--hand);
+		font-style: normal;
+		font-size: 20px;
 		color: var(--ink);
 	}
 	.g1 {

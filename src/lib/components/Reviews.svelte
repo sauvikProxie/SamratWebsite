@@ -4,18 +4,6 @@
 	import { useI18n, fmt } from '../i18n';
 
 	const { t } = useI18n();
-
-	const DURATION = 7000;
-	let qi = $state(0);
-	const pad = (n: number) => String(n).padStart(2, '0');
-	const go = (n: number) => (qi = (n + reviews.length) % reviews.length);
-
-	// Auto-advance; restarts whenever the index changes (including manual navigation)
-	$effect(() => {
-		const i = qi;
-		const t = setTimeout(() => go(i + 1), DURATION);
-		return () => clearTimeout(t);
-	});
 </script>
 
 <section class="reviews" id="reviews">
@@ -46,29 +34,16 @@
 			</a>
 		</aside>
 
-		<div>
-			<div class="quote-stage" aria-live="polite">
-				{#each reviews as r, i (r.who)}
-					<figure class="quote" class:active={i === qi} aria-hidden={i !== qi}>
-						<blockquote>“{t.reviewTr?.[i]?.quote ?? r.quote}”</blockquote>
-						<footer>
-							<span class="who">{r.who}</span><span class="label">
-								{t.reviewTr?.[i]?.meta ?? r.meta}
-							</span>
-						</footer>
-					</figure>
-				{/each}
-			</div>
-			<div class="quote-controls">
-				<button aria-label={t.reviews.prev} onclick={() => go(qi - 1)}>
-					<Arrow dir="left" />
-				</button>
-				<button aria-label={t.reviews.next} onclick={() => go(qi + 1)}><Arrow /></button>
-				<div class="quote-progress">
-					{#key qi}<i style="animation-duration:{DURATION}ms"></i>{/key}
-				</div>
-				<span class="quote-count">{pad(qi + 1)} / {pad(reviews.length)}</span>
-			</div>
+		<div class="quotes">
+			{#each reviews as r, i (r.who)}
+				<figure class="quote" class:lead={i === 0}>
+					<blockquote>{t.reviewTr?.[i]?.quote ?? r.quote}</blockquote>
+					<figcaption>
+						<span class="hand who">{r.who}</span>
+						<span class="meta">{t.reviewTr?.[i]?.meta ?? r.meta}</span>
+					</figcaption>
+				</figure>
+			{/each}
 		</div>
 	</div>
 </section>
@@ -86,8 +61,8 @@
 	}
 	.rating-big {
 		font-family: var(--display);
-		font-weight: 300;
-		font-size: 120px;
+		font-weight: 400;
+		font-size: 110px;
 		line-height: 1;
 		letter-spacing: -0.03em;
 		margin: 12px 0 28px;
@@ -128,102 +103,72 @@
 	.reviews-aside .arrow-link {
 		margin-top: 28px;
 	}
-	.quote-stage {
-		position: relative;
-		min-height: 240px;
+	.quotes {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 48px clamp(32px, 4vw, 64px);
 	}
 	.quote {
-		position: absolute;
-		inset: 0;
-		opacity: 0;
-		transform: translateY(16px);
-		transition:
-			opacity 0.7s var(--ease),
-			transform 0.7s var(--ease);
-		pointer-events: none;
-	}
-	.quote.active {
-		opacity: 1;
-		transform: none;
-		pointer-events: auto;
 		position: relative;
-	}
-	blockquote {
-		font-family: var(--display);
-		font-weight: 300;
-		font-size: clamp(30px, 3.6vw, 54px);
-		line-height: 1.15;
-		letter-spacing: -0.01em;
-	}
-	.quote footer {
-		display: flex;
-		align-items: center;
-		gap: 16px;
-		margin-top: 36px;
-		font-size: 15px;
-	}
-	.who {
-		color: var(--ink);
-	}
-	.quote footer .label {
-		text-transform: none;
-		letter-spacing: 0.01em;
-	}
-	.quote-controls {
-		display: flex;
-		align-items: center;
-		gap: 20px;
-		margin-top: 48px;
-		padding-top: 24px;
+		padding-top: 20px;
 		border-top: 1px solid var(--line);
 	}
-	.quote-controls button {
-		width: 48px;
-		height: 48px;
-		border: 1px solid var(--line-2);
-		border-radius: 50%;
-		display: grid;
-		place-items: center;
-		transition:
-			background 0.3s,
-			color 0.3s,
-			border-color 0.3s;
-	}
-	.quote-controls button:hover {
-		background: var(--crimson);
-		border-color: var(--crimson);
-		color: var(--ink);
-	}
-	.quote-progress {
-		flex: 1;
-		height: 1px;
-		background: var(--line);
-		position: relative;
-		overflow: hidden;
-	}
-	.quote-progress i {
+	.quote::before {
+		content: '“';
 		position: absolute;
-		inset: 0;
-		background: var(--flame);
-		transform-origin: left;
-		transform: scaleX(0);
-		animation: progress linear forwards;
+		top: 2px;
+		left: -4px;
+		font-family: var(--display);
+		font-size: 72px;
+		line-height: 1;
+		color: var(--crimson);
+		opacity: 0.55;
 	}
-	@keyframes progress {
-		to {
-			transform: scaleX(1);
-		}
+	blockquote {
+		position: relative;
+		font-size: 19px;
+		line-height: 1.5;
+		color: var(--ink);
+		padding-top: 22px;
 	}
-	.quote-count {
-		font-family: var(--mono);
-		font-size: 12px;
+	.quote.lead {
+		grid-column: 1 / -1;
+		border-top: 0;
+		padding-top: 0;
+	}
+	.quote.lead::before {
+		top: -30px;
+		font-size: 130px;
+	}
+	.quote.lead blockquote {
+		font-size: clamp(28px, 3vw, 42px);
+		line-height: 1.22;
+		letter-spacing: -0.01em;
+		padding-top: 28px;
+	}
+	figcaption {
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 4px 12px;
+		margin-top: 14px;
+	}
+	.who {
+		font-size: 20px;
+	}
+	.meta {
+		font-size: 14px;
+		font-style: italic;
 		color: var(--mute);
-		min-width: 56px;
-		text-align: right;
 	}
 
 	@media (max-width: 1080px) {
 		.reviews-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 680px) {
+		.quotes {
 			grid-template-columns: 1fr;
 		}
 	}

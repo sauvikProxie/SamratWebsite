@@ -22,11 +22,10 @@
 			</a>
 		</div>
 		<div>
-			{#each faqs as f, i (f.q)}
+			{#each faqs as f (f.q)}
 				<details>
 					<summary>
-						<span class="label">{String(i + 1).padStart(2, '0')}</span>{f.q}<span class="plus"
-						></span>
+						{f.q}<span class="plus"></span>
 					</summary>
 					<p class="answer">{f.a}</p>
 				</details>
@@ -66,13 +65,13 @@
 		list-style: none;
 		cursor: pointer;
 		display: grid;
-		grid-template-columns: 48px 1fr 24px;
+		grid-template-columns: 1fr 24px;
 		gap: 12px;
 		align-items: center;
 		padding: 26px 0;
-		font-family: var(--display);
-		font-weight: 400;
-		font-size: clamp(22px, 2vw, 28px);
+		font-family: var(--serif);
+		font-weight: 500;
+		font-size: clamp(21px, 1.8vw, 25px);
 		line-height: 1.2;
 		transition: color 0.25s;
 	}
@@ -82,10 +81,7 @@
 	summary::-webkit-details-marker {
 		display: none;
 	}
-	summary .label {
-		font-size: 11px;
-	}
-	details[open] summary .label {
+	details[open] summary {
 		color: var(--salmon);
 	}
 	.plus {
@@ -112,7 +108,7 @@
 		transform: rotate(0);
 	}
 	.answer {
-		padding: 0 36px 28px 60px;
+		padding: 0 36px 28px 0;
 		color: var(--ink-2);
 		font-size: 16px;
 		max-width: 640px;
@@ -124,12 +120,6 @@
 		}
 	}
 	@media (max-width: 680px) {
-		summary {
-			grid-template-columns: 1fr 24px;
-		}
-		summary .label {
-			display: none;
-		}
 		.answer {
 			padding: 0 24px 24px 0;
 		}
